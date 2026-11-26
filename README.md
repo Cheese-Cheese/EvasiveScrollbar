@@ -4,15 +4,7 @@ An interactive A/B comparison demo for **Dumbathon**, demonstrating the differen
 
 ## Live Demo
 
-Once GitHub Pages is enabled on the repository, the live site is hosted at:
 **https://cheese-cheese.github.io/EvasiveScrollbar/**
-
-### GitHub Pages Setup
-
-1. Push this repository to `https://github.com/Cheese-Cheese/EvasiveScrollbar` on the `main` branch.
-2. Open the repository on GitHub and go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, choose **GitHub Actions** (the included [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) workflow runs the automated test suite before deploying) — or choose **Deploy from a branch** (`main`, `/ (root)`).
-4. Wait ~1 minute and open `https://cheese-cheese.github.io/EvasiveScrollbar/`.
 
 ## Features
 
