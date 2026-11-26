@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Evasive Scrollbar — Dumbathon UX Comparison Lab</title>
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/win95-scrollbar.css">
+  <link rel="stylesheet" href="./styles/leg-rigs.css">
+  <link rel="stylesheet" href="./styles/wheel-overlays.css">
+</head>
+<body>
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <div class="brand-cluster">
+        <span class="brand-badge" aria-hidden="true">95</span>
+        <div class="brand-titles">
+          <span class="brand-name">DUMBATHON UX LAB</span>
+          <span class="brand-sub">Study #404: Evasive Scrollbars</span>
+        </div>
+      </div>
+
+      <nav class="tab-switcher" role="tablist" aria-label="Scrollbar Behavior Comparison">
+        <button
+          type="button"
+          class="win95-btn tab-btn is-active"
+          id="tab-btn-simple"
+          role="tab"
+          aria-selected="true"
+          data-tab="simple"
+        >
+          Tab 1: Simple <span class="tab-tag">(Instant Teleport)</span>
+        </button>
+        <button
+          type="button"
+          class="win95-btn tab-btn"
+          id="tab-btn-better"
+          role="tab"
+          aria-selected="false"
+          data-tab="better"
+        >
+          Tab 2: Better <span class="tab-tag">(Running Scrollbar)</span>
+        </button>
+      </nav>
+
+      <div class="telemetry-cluster" aria-live="polite">
+        <div class="telemetry-strip">
+          <span class="telemetry-item">
+            <span class="telemetry-label">Escapes:</span>
+            <strong class="telemetry-value" id="stat-escapes">0</strong>
+          </span>
+          <span class="telemetry-item">
+            <span class="telemetry-label">Wheel Violations:</span>
+            <strong class="telemetry-value" id="stat-violations">0</strong>
+          </span>
+          <span class="telemetry-item">
+            <span class="telemetry-label">Scroll:</span>
+            <strong class="telemetry-value" id="stat-progress">0%</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab2-subbar" id="tab2-subbar" hidden>
+      <div class="subbar-inner">
+        <span class="subbar-label">Leg Style:</span>
+        <div class="leg-variant-group" role="radiogroup" aria-label="Tab 2 Leg Rig Variant">
+          <button
+            type="button"
+            class="win95-btn leg-variant-btn is-active"
+            id="leg-btn-a"
+            data-variant="bottom-quarter"
+            aria-checked="true"
+            role="radio"
+          >
+            A: Bottom-Quarter Split
+          </button>
+          <button
+            type="button"
+            class="win95-btn leg-variant-btn"
+            id="leg-btn-b"
+            data-variant="protruding-feet"
+            aria-checked="false"
+            role="radio"
+          >
+            B: Protruding Feet
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="bait-container"></main>
+
+  <div class="dust-layer" id="dust-layer" aria-hidden="true"></div>
+  <div id="scrollbar-mount"></div>
+  <div id="overlay-mount"></div>
+  <div id="easter-egg-mount"></div>
+  <div id="modal-mount"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

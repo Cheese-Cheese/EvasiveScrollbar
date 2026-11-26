@@ -1,0 +1,11 @@
+{
+  "name": "dumbathon-scrollbar-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dumbathon UX Comparison Demo - The Evasive Scrollbar",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

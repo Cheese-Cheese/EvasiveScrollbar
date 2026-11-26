@@ -1,0 +1,234 @@
+/* Tab 1 plain toast + Tab 2 emergency siren alert & dynamic blinking arrow */
+
+.overlay-mount-root {
+  pointer-events: none;
+}
+
+/* Tab 1: Minimal, unadorned centered-bottom toast */
+.simple-wheel-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  background: #f5f5f5;
+  color: #222222;
+  border: 1px solid #999999;
+  padding: 10px 18px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.simple-wheel-toast[hidden] {
+  display: none;
+}
+
+/* Tab 2: High-energy emergency siren alert banner */
+.better-wheel-banner {
+  position: fixed;
+  top: var(--bar-top, 116px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  width: min(620px, calc(100vw - 96px));
+  background: #fff200;
+  color: #000000;
+  border: 4px solid #ff0000;
+  box-shadow:
+    0 0 0 3px #000000,
+    0 8px 24px rgba(0, 0, 0, 0.45);
+  padding: 10px 14px;
+  pointer-events: none;
+  animation: banner-flash 320ms infinite alternate;
+}
+
+.better-wheel-banner[hidden] {
+  display: none;
+}
+
+@keyframes banner-flash {
+  0% {
+    background: #fff200;
+    border-color: #ff0000;
+  }
+  100% {
+    background: #ffe0e0;
+    border-color: #0033ff;
+  }
+}
+
+.banner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.siren-slot {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #111111;
+  border: 2px solid #000000;
+}
+
+.siren-gif {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+}
+
+.siren-gif[hidden] {
+  display: none;
+}
+
+.siren-fallback {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.siren-fallback[hidden] {
+  display: none;
+}
+
+.siren-dome-svg {
+  width: 34px;
+  height: 34px;
+}
+
+.siren-dome-glow {
+  animation: siren-strobe 240ms infinite alternate;
+}
+
+.siren-beam {
+  transform-origin: 18px 18px;
+  animation: siren-spin 600ms infinite linear;
+}
+
+@keyframes siren-strobe {
+  0% { fill: #ff1e1e; filter: drop-shadow(0 0 6px #ff0000); }
+  100% { fill: #1e6bff; filter: drop-shadow(0 0 6px #0055ff); }
+}
+
+@keyframes siren-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.banner-copy-wrap {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.banner-headline {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: #b30000;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 #ffffff;
+  line-height: 1.2;
+}
+
+.banner-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Dynamic blinking directional arrow tracking live scrollbar side */
+.blinking-direction-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  background: #111111;
+  color: #fff200;
+  border: 2px solid #ff0000;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  font-weight: 900;
+  animation: arrow-blink 240ms steps(2, start) infinite;
+}
+
+.arrow-svg {
+  width: 24px;
+  height: 16px;
+  transition: transform 80ms linear;
+}
+
+.blinking-direction-arrow.points-right .arrow-svg {
+  transform: scaleX(-1);
+}
+
+/* Floating side pointer near scrollbar vertical middle */
+.floating-side-pointer {
+  position: fixed;
+  top: 52%;
+  transform: translateY(-50%);
+  z-index: 1090;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #fff200;
+  color: #ff0000;
+  border: 3px solid #000000;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  font-weight: 900;
+  font-size: 15px;
+  animation: arrow-blink 240ms steps(2, start) infinite;
+}
+
+.floating-side-pointer[hidden] {
+  display: none;
+}
+
+.floating-side-pointer.side-left {
+  left: 54px;
+}
+
+.floating-side-pointer.side-right {
+  right: 54px;
+  flex-direction: row-reverse;
+}
+
+.floating-side-pointer.side-right .floating-arrow-svg {
+  transform: scaleX(-1);
+}
+
+.floating-arrow-svg {
+  width: 34px;
+  height: 24px;
+}
+
+@keyframes arrow-blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .better-wheel-banner {
+    width: calc(100vw - 88px);
+  }
+
+  .banner-headline {
+    font-size: 13px;
+  }
+}

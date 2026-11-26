@@ -1,0 +1,301 @@
+/* Tab 2 Leg Rig Variants (A: bottom-quarter, B: protruding-feet) + Dust Puffs */
+
+/* Expressive watchful eyes for Tab 2 */
+.bar-eyes {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.win95-scrollbar.is-better.state-alert .bar-eyes,
+.win95-scrollbar.is-better.state-running .bar-eyes,
+.win95-scrollbar.is-better.state-braking .bar-eyes,
+.win95-scrollbar.is-better.state-settling .bar-eyes {
+  opacity: 1;
+}
+
+.bar-eye {
+  width: 10px;
+  height: 11px;
+  background: #ffffff;
+  border: 1.5px solid #000000;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-pupil {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #000000;
+  transform: translate3d(var(--eye-x, 0px), var(--eye-y, 0px), 0);
+}
+
+/* Nervous tremor in ALERT and stride bob in RUNNING */
+.win95-scrollbar.is-better.state-alert .scrollbar-stage {
+  animation: stage-tremor 90ms infinite linear;
+}
+
+.win95-scrollbar.is-better.state-running .scrollbar-stage {
+  animation: stage-bob 220ms infinite ease-in-out;
+}
+
+.win95-scrollbar.is-better.variant-protruding-feet.state-running .scrollbar-stage {
+  animation: stage-bob 180ms infinite ease-in-out;
+}
+
+@keyframes stage-tremor {
+  0%, 100% { transform: translate3d(-1.5px, 0, 0); }
+  50% { transform: translate3d(1.5px, -1px, 0); }
+}
+
+@keyframes stage-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+
+/* =========================================================
+   LEG RIG MOUNT + VARIANT A: bottom-quarter
+   ========================================================= */
+.leg-rig-mount {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.win95-scrollbar.is-better.variant-bottom-quarter .leg-rig-mount {
+  transition: height 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.win95-scrollbar.is-better.variant-bottom-quarter.legs-visible .leg-rig-mount {
+  height: 25%;
+}
+
+.win95-scrollbar.is-better.variant-protruding-feet .leg-rig-mount {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 44px;
+  height: 36px;
+  transform: translateX(-50%);
+}
+
+.leg-rig-quarter {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 110ms ease;
+}
+
+.win95-scrollbar.is-better.variant-bottom-quarter.legs-visible .scrollbar-body {
+  height: 75%;
+}
+
+.win95-scrollbar.is-better.variant-bottom-quarter.legs-visible .leg-rig-quarter {
+  opacity: 1;
+}
+
+.quarter-leg-wrap {
+  width: 12px;
+  height: 100%;
+  transform-origin: top center;
+  position: relative;
+}
+
+.quarter-leg-wrap.leg-left {
+  transform: translateX(0);
+}
+
+.quarter-leg-wrap.leg-right {
+  transform: translateX(0);
+}
+
+.win95-scrollbar.is-better.variant-bottom-quarter.state-alert .quarter-leg-wrap.leg-left {
+  transform: translateX(-1px) translateY(-1px);
+  animation: quarter-alert-bounce 260ms infinite ease-in-out;
+}
+
+.win95-scrollbar.is-better.variant-bottom-quarter.state-alert .quarter-leg-wrap.leg-right {
+  transform: translateX(1px) translateY(-1px);
+  animation: quarter-alert-bounce 260ms infinite ease-in-out reverse;
+}
+
+.quarter-leg-beam {
+  width: 12px;
+  height: calc(100% - 6px);
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow:
+    inset 1px 1px 0 #dfdfdf,
+    inset -1px -1px 0 #808080;
+  position: relative;
+}
+
+.quarter-foot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  height: 9px;
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  box-shadow: inset -1px -1px 0 #808080;
+  transform-origin: 6px center;
+  transform: scaleX(var(--facing-dir, 1));
+}
+
+.win95-scrollbar.variant-bottom-quarter.state-running .quarter-leg-wrap.leg-left {
+  animation: quarter-stride-a 0.22s infinite ease-in-out;
+}
+
+.win95-scrollbar.variant-bottom-quarter.state-running .quarter-leg-wrap.leg-right {
+  animation: quarter-stride-b 0.22s infinite ease-in-out;
+}
+
+.win95-scrollbar.variant-bottom-quarter.state-braking .quarter-leg-wrap.leg-left {
+  transform: rotate(calc(25deg * var(--facing-dir, 1)));
+}
+
+.win95-scrollbar.variant-bottom-quarter.state-braking .quarter-leg-wrap.leg-right {
+  transform: rotate(calc(-16deg * var(--facing-dir, 1)));
+}
+
+@keyframes quarter-alert-bounce {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -2px; }
+}
+
+@keyframes quarter-stride-a {
+  0%, 100% { transform: rotate(-32deg); }
+  50% { transform: rotate(32deg); }
+}
+
+@keyframes quarter-stride-b {
+  0%, 100% { transform: rotate(32deg); }
+  50% { transform: rotate(-32deg); }
+}
+
+/* =========================================================
+   VARIANT B: protruding-feet (Cartoon legs below scrollbar)
+   ========================================================= */
+.leg-rig-protruding {
+  position: relative;
+  width: 44px;
+  height: 36px;
+  pointer-events: none;
+  transform-origin: top center;
+  transform: scaleX(var(--facing-dir, 1)) scaleY(0);
+  opacity: 0;
+  transition:
+    transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 120ms ease;
+  z-index: 1;
+}
+
+.win95-scrollbar.is-better.variant-protruding-feet.legs-visible .leg-rig-protruding {
+  transform: scaleX(var(--facing-dir, 1)) scaleY(1);
+  opacity: 1;
+}
+
+.protruding-svg {
+  width: 44px;
+  height: 36px;
+  overflow: visible;
+  display: block;
+}
+
+.cartoon-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+}
+
+.win95-scrollbar.variant-protruding-feet.state-running .cartoon-leg-left {
+  animation: cartoon-stride-a 0.18s infinite ease-in-out;
+}
+
+.win95-scrollbar.variant-protruding-feet.state-running .cartoon-leg-right {
+  animation: cartoon-stride-b 0.18s infinite ease-in-out;
+}
+
+.win95-scrollbar.variant-protruding-feet.state-braking .cartoon-leg-left {
+  transform: rotate(28deg);
+}
+
+.win95-scrollbar.variant-protruding-feet.state-braking .cartoon-leg-right {
+  transform: rotate(-18deg);
+}
+
+@keyframes cartoon-stride-a {
+  0%, 100% { transform: rotate(-34deg) translateY(0); }
+  50% { transform: rotate(34deg) translateY(-3px); }
+}
+
+@keyframes cartoon-stride-b {
+  0%, 100% { transform: rotate(34deg) translateY(-3px); }
+  50% { transform: rotate(-34deg) translateY(0); }
+}
+
+/* =========================================================
+   Shared Dust Puff Particles
+   ========================================================= */
+.dust-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 890;
+  overflow: hidden;
+}
+
+.dust-puff {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: #d0d0d0;
+  border: 1px dotted #777777;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  animation: dust-puff-drift 380ms ease-out forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes dust-puff-drift {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(var(--puff-x, 0px), var(--puff-y, 0px), 0) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+      calc(var(--puff-x, 0px) + var(--puff-dx, -24px)),
+      calc(var(--puff-y, 0px) + var(--puff-dy, -12px)),
+      0
+    ) scale(1.75);
+  }
+}
