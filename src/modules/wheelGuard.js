@@ -11,6 +11,8 @@ const BLOCKED_SCROLL_KEYS = new Set([
   'ArrowDown',
   'PageUp',
   'PageDown',
+  'Home',
+  'End',
   'Space',
   ' '
 ]);
@@ -231,8 +233,25 @@ export function createWheelGuard(
     registerViolation();
   }
 
+  function onMouseDown(e) {
+    if (!isWheelLocked() || e.button !== 1) {
+      return;
+    }
+    e.preventDefault();
+    registerViolation();
+  }
+
+  function onAuxClick(e) {
+    if (!isWheelLocked() || e.button !== 1) {
+      return;
+    }
+    e.preventDefault();
+  }
+
   window.addEventListener('wheel', onWheel, { passive: false });
   window.addEventListener('keydown', onKeyDown, { passive: false });
+  window.addEventListener('mousedown', onMouseDown, { capture: true, passive: false });
+  window.addEventListener('auxclick', onAuxClick, { capture: true, passive: false });
 
   return {
     syncScrollbarSide,
